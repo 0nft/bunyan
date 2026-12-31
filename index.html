@@ -914,7 +914,7 @@ const subOf = (i) => B[i].st || CITY.district;
 const $ = (id) => document.getElementById(id);
 function renderHUD(){
   $('cash').innerHTML = money(state.cash) + '<i>' + CUR + '</i>';
-  $('income').textContent = money(totalRent());
+  $('income').textContent = money(totalRent()) + ' ' + CUR;
   $('ownedCount').textContent = state.owned.size === 1 ? 'عقار واحد' : state.owned.size + ' عقارات';
   $('rank').textContent = rankOf();
   $('monthNum').textContent = 'الشهر ' + state.month;
