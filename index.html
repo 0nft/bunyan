@@ -1034,7 +1034,7 @@ const CITY_BB = (()=>{ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; B.forEach(b=>{ if(b.cx
 const focusT = new THREE.Vector3(); let focusOn = false; let camDistGoal = 0;
 function select(i){
   sel = i; bldUniforms.uSel.value = i;
-  if (i >= 0){ focusT.set(B[i].cx, 10, B[i].cz); focusOn = true; camDistGoal = Math.min(camera.position.distanceTo(controls.target), 300); }
+  if (i >= 0){ focusT.set(B[i].cx, 12, B[i].cz); focusOn = true; camDistGoal = Math.max(controls.minDistance + 45, Math.min(camera.position.distanceTo(controls.target), 115)); }
   if (i < 0){ $('sheet').classList.remove('up'); return; }
   renderCard(i);
   $('sheet').classList.add('up');
@@ -1301,7 +1301,7 @@ function frame(){
   if (focusOn){ controls.target.lerp(focusT, 0.07); if (controls.target.distanceTo(focusT) < 2.5) focusOn = false; }
   if (camDistGoal){
     const dir = camera.position.clone().sub(controls.target);
-    const d = dir.length(), nd = d + (camDistGoal - d) * 0.07;
+    const d = dir.length(), nd = d + (camDistGoal - d) * 0.1;
     camera.position.copy(controls.target).add(dir.setLength(nd));
     if (Math.abs(nd - camDistGoal) < 3) camDistGoal = 0;
   }
