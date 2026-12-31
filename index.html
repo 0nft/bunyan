@@ -1272,7 +1272,7 @@ function frame(){
     } else if (Math.floor(state.cycleT*2) !== Math.floor((state.cycleT-dt)*2)) renderHUD();
   }
   renderer.render(scene, camera);
-  if (!window.__ready){ window.__ready = true; document.title = 'READY'; $('loading').classList.add('gone'); }
+  if (!window.__ready){ window.__ready = true; document.title = 'بُنيان — ' + CITY.district; $('loading').classList.add('gone'); }
 }
 
 /* ---------- boot / screenshot states ---------- */
