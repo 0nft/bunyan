@@ -1548,8 +1548,13 @@ if (innerWidth >= 1280){
   renderHUD = function(){ _hud(); deskTick(); };
   setInterval(deskTick, 1000);
   renderDesk(); deskSig = 'init';
-  D('dOpenOwn').addEventListener('click', ()=>{ renderPortfolio(); openPanel('pOwn'); });
-  D('dOpenRank').addEventListener('click', ()=>{ openPanel('pRank'); });
+  function openOwn(tab){
+    ownTab = tab || 'own';
+    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.tab === ownTab));
+    renderPortfolio(); openPanel('pOwn');
+  }
+  D('dOpenOwn').addEventListener('click', ()=> openOwn('own'));
+  D('dOpenRank').addEventListener('click', ()=> openOwn('rank'));
   D('dOwnList').addEventListener('click', e=>{ const r = e.target.closest('[data-detail]'); if (r) select(+r.dataset.detail); });
 
   /* ---------- hover tooltip ---------- */
@@ -1595,8 +1600,9 @@ if (innerWidth >= 1280){
     if (k === '2'){ const co = WORLD.find(x=>x.n === CITY.country) || WORLD[0]; renderCountryScreen(co); openPanel('pCountry'); return; }
     if (k === '3'){ const co = WORLD.find(x=>x.n === CITY.country) || WORLD[0];
       const ci = co.c.find(x=>x.n === CITY.city) || co.c[0]; renderDistrictScreen(co, ci); openPanel('pDistrict'); return; }
-    if (k === '4'){ renderPortfolio(); openPanel('pOwn'); return; }
-    if (k === '5'){ openPanel('pRank'); return; }
+    if (k === '4'){ openOwn('own'); return; }
+    if (k === '5'){ openOwn('rank'); return; }
+    if (k === '6'){ openOwn('bank'); return; }
     if (k === '+' || k === '='){ dolly(0.82); return; }
     if (k === '-' || k === '_'){ dolly(1.22); return; }
     if (k === 'ArrowLeft'){ panBy(-45, 0); return; }
