@@ -1549,9 +1549,10 @@ if (innerWidth >= 1280){
   setInterval(deskTick, 1000);
   renderDesk(); deskSig = 'init';
   function openOwn(tab){
-    ownTab = tab || 'own';
-    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.tab === ownTab));
-    renderPortfolio(); openPanel('pOwn');
+    const t = document.querySelector('.tab[data-tab="' + (tab || 'own') + '"]');
+    if (t) t.click();
+    else { ownTab = tab || 'own'; renderPortfolio(); }
+    D('pOwn').classList.add('up');
   }
   D('dOpenOwn').addEventListener('click', ()=> openOwn('own'));
   D('dOpenRank').addEventListener('click', ()=> openOwn('rank'));
