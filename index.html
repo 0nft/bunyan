@@ -239,6 +239,70 @@ html[data-theme="light"]{
 .hint{top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:calc(94px + var(--safe));max-width:86vw;
   font-size:11.5px;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:14px;
   padding:7px 13px;backdrop-filter:var(--glass);box-shadow:0 10px 26px rgba(0,0,0,.3)}
+
+/* ================= desktop shell (>=1280px) ================= */
+#desk,#miniWrap,#dTip,.dsheethead{display:none}
+@media (min-width:1280px){
+  #scene{left:0;right:auto}
+  #desk{display:flex;flex-direction:column;gap:10px;position:fixed;top:0;right:0;bottom:0;width:var(--deskw);
+    z-index:5;padding:14px 13px;overflow-y:auto;background:linear-gradient(180deg,rgba(10,13,19,.94),rgba(10,13,19,.99));
+    border-left:1px solid var(--line);scrollbar-width:thin}
+  .dcard{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 13px}
+  .dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+  .dhead b{font-size:12.5px;font-weight:600;letter-spacing:.02em}
+  .dhead span{font-size:11px;color:var(--dim)}
+  .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .dgrid>div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .dgrid span{display:block;font-size:10.5px;color:var(--muted);margin-bottom:2px}
+  .dgrid b{font-size:13.5px;font-weight:600}
+  .drow{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--line)}
+  .drow:first-child{border-top:0}
+  .drow .dnum{width:18px;font-size:11px;color:var(--dim);font-weight:600}
+  .drow .dtxt{flex:1;min-width:0}
+  .drow .dtxt b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drow .dtxt span{font-size:10.5px;color:var(--muted)}
+  .drow .dval{font-size:11.5px;color:var(--gold-2);font-weight:600;white-space:nowrap}
+  .dbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:5px}
+  .dbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-2))}
+  .dmore{background:none;border:1px solid var(--line);color:var(--muted);font:inherit;font-size:10.5px;
+    border-radius:9px;padding:3px 9px;cursor:pointer}
+  #dChart{width:100%;height:104px;display:block}
+  #miniWrap{display:block;position:fixed;left:130px;bottom:18px;z-index:5;width:208px;border-radius:16px;
+    overflow:hidden;border:1px solid var(--line);background:rgba(10,13,19,.78);backdrop-filter:var(--glass);padding:6px}
+  #mini{display:block;width:196px;height:196px;border-radius:11px}
+  #miniWrap span{display:block;text-align:center;font-size:10px;color:var(--dim);margin-top:3px}
+  #dTip{display:block;position:fixed;z-index:12;pointer-events:none;opacity:0;transform:translateY(4px);
+    transition:opacity .12s,transform .12s;background:rgba(12,15,22,.96);border:1px solid var(--line-strong);
+    border-radius:12px;padding:8px 11px;max-width:250px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  #dTip.on{opacity:1;transform:none}
+  #dTip b{display:block;font-size:12px;font-weight:600;margin-bottom:2px}
+  #dTip span{display:block;font-size:10.5px;color:var(--muted)}
+  #dTip i{display:block;font-style:normal;font-size:11.5px;color:var(--gold-2);font-weight:600;margin-top:3px}
+  #top{right:var(--deskw);display:flex;align-items:center;gap:14px;padding:13px 20px}
+  .brandline{margin:0;flex:0 0 auto}
+  .brand b{font-size:19px}
+  .money{flex:0 0 auto;display:flex;align-items:center;gap:20px;padding:9px 16px;border-radius:16px}
+  .mchip{margin-inline-start:auto}
+  .cash{font-size:28px}
+  .month{grid-row:auto;grid-column:auto}
+  .mline{grid-column:auto;flex-wrap:wrap}
+  .mchip{margin:0;background:var(--panel);border:1px solid var(--line);padding:9px 14px;border-radius:14px;font-size:12px}
+  .eventbar{position:fixed;top:72px;left:auto;right:calc(var(--deskw) + 20px);margin:0;max-width:400px}
+  #dock{top:50%;bottom:auto;left:18px;right:auto;transform:translateY(-50%);padding:0;width:auto}
+  .dockin{grid-template-columns:1fr;width:92px;padding:7px;gap:4px;border-radius:18px}
+  .db{padding:9px 2px 7px;font-size:10px}
+  .panel{left:auto;right:0;top:0;bottom:0;width:var(--deskw);transform:translateX(102%);border-radius:0;
+    border-left:1px solid var(--line);box-shadow:-30px 0 70px rgba(0,0,0,.5);z-index:9}
+  .panel.up{transform:translateX(0)}
+  #sheet{left:auto;right:0;top:0;bottom:0;width:var(--deskw);transform:translateX(102%);opacity:1;
+    padding:14px;overflow-y:auto;background:var(--bg);border-left:1px solid var(--line);z-index:10}
+  #sheet.up{transform:translateX(0)}
+  #sheet .card{width:100%;max-width:none;background:var(--panel-solid)}
+  .dsheethead{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+  .dsheethead b{font-size:13px;font-weight:600}
+  .toasts{left:122px;right:calc(var(--deskw) + 20px);bottom:18px;justify-items:start}
+  .hint{left:130px;right:auto;transform:none;top:auto;bottom:242px;max-width:340px;text-align:right}
+}
 </style>
 </head>
 <body>
@@ -276,6 +340,36 @@ html[data-theme="light"]{
 <div class="toasts" id="toasts"></div>
 <div class="hint" id="hint">اسحب للدوران · بإصبعين للتحريك والتقريب · المس عمارة لشرائها</div>
 
+
+<aside id="desk">
+  <div class="dcard">
+    <div class="dhead"><b>الملخص</b><span id="dRank">—</span></div>
+    <div class="dgrid">
+      <div><span>الرصيد</span><b id="dCash">—</b></div>
+      <div><span>الدخل الشهري</span><b id="dIncome">—</b></div>
+      <div><span>صافي الثروة</span><b id="dNet">—</b></div>
+      <div><span>العقارات</span><b id="dOwned">—</b></div>
+    </div>
+  </div>
+  <div class="dcard">
+    <div class="dhead"><b>الدخل آخر 12 شهراً</b><span id="dChartVal">—</span></div>
+    <svg id="dChart" viewBox="0 0 340 104" preserveAspectRatio="none"></svg>
+  </div>
+  <div class="dcard">
+    <div class="dhead"><b>مهام اليوم</b><span id="dMissionsNum">0/3</span></div>
+    <div id="dMissions"></div>
+  </div>
+  <div class="dcard">
+    <div class="dhead"><b>الترتيب</b><button class="dmore" id="dOpenRank">التفاصيل</button></div>
+    <div id="dRankList"></div>
+  </div>
+  <div class="dcard">
+    <div class="dhead"><b>أملاكي</b><button class="dmore" id="dOpenOwn">الكل</button></div>
+    <div id="dOwnList"></div>
+  </div>
+</aside>
+<div id="miniWrap"><canvas id="mini" width="392" height="392"></canvas><span>خريطة الحي</span></div>
+<div id="dTip"></div>
 <div class="panel" id="pWorld">
   <div class="pickhead"><h1>اختر الدولة</h1><p>ثمان وعشرون دولة في خمس قارات، وكل مدينة فيها قابلة للعب.</p></div>
   <div class="pbody" id="worldBody"></div>
@@ -1322,7 +1416,7 @@ function frame(){
       if (state.event){ state.event.left--; if (state.event.left<=0) rollEvent(); else renderEvent(); }
       else rollEvent();
       const inc = totalRent();
-      if (inc > 0){ state.cash += inc; state.stats.collect++; if(state.setStats) state.setStats.collect++; toast(`إيجار الشهر ${state.month-1}: <b>+${money(inc)}</b> ${CUR}`); }
+      if (inc > 0){ window.__hist && window.__hist.push(totalRent()); state.cash += inc; state.stats.collect++; if(state.setStats) state.setStats.collect++; toast(`إيجار الشهر ${state.month-1}: <b>+${money(inc)}</b> ${CUR}`); }
       if (state.loan.left > 0){
         const pay = Math.min(state.cash, state.loan.inst);
         state.cash -= pay; state.loan.left--;
@@ -1348,12 +1442,178 @@ function frame(){
 }
 
 /* ---------- boot / screenshot states ---------- */
-addEventListener('resize', () => {
-  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
+
 
 const startTheme = Q.get('theme') || 'dark';
+
+/* ================= desktop shell ================= */
+function deskW(){ return innerWidth >= 1280 ? Math.min(470, Math.round(innerWidth * 0.30)) : 0; }
+function layout(){
+  document.documentElement.style.setProperty('--deskw', deskW() + 'px');
+  const w = Math.max(320, innerWidth - deskW()), h = innerHeight;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h);
+}
+layout();
+addEventListener('resize', layout);
+
+if (innerWidth >= 1280){
+  const D = id => document.getElementById(id);
+  const hist = window.__hist = [];
+
+  /* ---------- minimap ---------- */
+  const mini = D('mini'), mctx = mini.getContext('2d'), MS = mini.width;
+  const bb = (()=>{ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+    B.forEach(b=>{ b.p.forEach(([x,z])=>{ if(x<x0)x0=x; if(x>x1)x1=x; if(z<z0)z0=z; if(z>z1)z1=z; }); });
+    const pad = 45; return [x0-pad, x1+pad, z0-pad, z1+pad]; })();
+  const mx = x => (x - bb[0]) / (bb[1] - bb[0]) * MS;
+  const mz = z => (z - bb[2]) / (bb[3] - bb[2]) * MS;
+  const pathOf = (g, pts) => { g.beginPath(); pts.forEach(([x,z],i)=> i ? g.lineTo(mx(x),mz(z)) : g.moveTo(mx(x),mz(z))); g.closePath(); };
+  const base = document.createElement('canvas'); base.width = MS; base.height = MS;
+  (function(){
+    const g = base.getContext('2d');
+    g.fillStyle = '#0a0d13'; g.fillRect(0,0,MS,MS);
+    (CITY.parks||[]).forEach(p=>{ g.fillStyle = '#1b3324'; pathOf(g,p.p); g.fill(); });
+    (CITY.water||[]).forEach(w=>{ g.fillStyle = '#12293d'; pathOf(g,w.p); g.fill(); });
+    g.fillStyle = '#2b3342';
+    B.forEach(b=>{ pathOf(g,b.p); g.fill(); });
+  })();
+  function drawMini(){
+    mctx.clearRect(0,0,MS,MS); mctx.drawImage(base,0,0);
+    mctx.fillStyle = '#e7c069';
+    state.owned.forEach(i=>{ const b = B[i]; if (b){ pathOf(mctx,b.p); mctx.fill(); } });
+    const tx = mx(controls.target.x), tz = mz(controls.target.z);
+    mctx.strokeStyle = 'rgba(231,192,105,.7)'; mctx.lineWidth = 1.4;
+    mctx.beginPath(); mctx.arc(tx, tz, 7, 0, Math.PI*2); mctx.stroke();
+    mctx.fillStyle = '#fff'; mctx.beginPath(); mctx.arc(tx, tz, 2.4, 0, Math.PI*2); mctx.fill();
+  }
+  setInterval(()=>{ if (innerWidth >= 1280) drawMini(); }, 240);
+  drawMini();
+
+  /* ---------- chart + dashboard ---------- */
+  function drawChart(){
+    const data = hist.length > 1 ? hist.slice(-12) : [totalRent(), totalRent()];
+    const max = Math.max(1, ...data) * 1.4, W = 340, H = 104, n = data.length;
+    const pts = data.map((v,i)=> [ (i/(n-1))*W, H - 10 - (v/max)*(H-30) ]);
+    const line = pts.map((p,i)=> (i?'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+    D('dChart').innerHTML = `<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e7c069" stop-opacity=".34"/><stop offset="1" stop-color="#e7c069" stop-opacity="0"/></linearGradient></defs>
+      <path d="${line} L ${W} ${H} L 0 ${H} Z" fill="url(#dg)"/>
+      <path d="${line}" fill="none" stroke="#e7c069" stroke-width="2" stroke-linejoin="round"/>
+      ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.1" fill="#e7c069"/>`).join('')}`;
+    D('dChartVal').textContent = money(totalRent()) + ' ' + CUR + ' شهرياً';
+  }
+  function renderDesk(){
+    if (innerWidth < 1280) return;
+    D('dCash').textContent = money(state.cash) + ' ' + CUR;
+    D('dIncome').textContent = money(totalRent()) + ' ' + CUR;
+    D('dNet').textContent = money(netWorth()) + ' ' + CUR;
+    D('dOwned').textContent = state.owned.size === 1 ? 'عقار واحد' : state.owned.size + ' عقارات';
+    D('dRank').textContent = 'المرتبة ' + rankPos() + ' من ' + (state.rivals.length + 1);
+    drawChart();
+    if ((!state.missions || !state.missions.length) && typeof newMissions === 'function'){ try{ newMissions(); }catch(e){} }
+    const ms = state.missions || [];
+    D('dMissionsNum').textContent = ms.filter(m=>m.done).length + '/' + ms.length;
+    const MK = {buy:'شراء عقارات', up:'ترقية عقارات', collect:'تحصيل الإيجار', fix:'صيانة', income:'دخل شهري'};
+    D('dMissions').innerHTML = ms.map(m=>{
+      const pr = missionProg(m), pct = Math.min(100, pr[1] ? pr[0]/pr[1]*100 : 0);
+      return `<div style="padding:6px 0">
+        <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline">
+          <b style="font-size:11.5px;font-weight:600;${m.done?'color:var(--dim);text-decoration:line-through':''}">${MK[m.k] || 'مهمة'}</b>
+          <span style="font-size:10.5px;color:var(--muted)">${money(m.r)} ${CUR}</span></div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:2px">${m.done ? 'تمت' : (m.txt || '')}</div>
+        <div class="dbar"><i style="width:${pct.toFixed(0)}%"></i></div></div>`;
+    }).join('');
+    const me = netWorth();
+    const rows = [...state.rivals.map(r=>({n:r.n, v:r.v, me:false})), {n:'أنت', v:me, me:true}].sort((x,y)=>y.v-x.v);
+    D('dRankList').innerHTML = rows.slice(0,5).map((r,i)=>`<div class="drow">
+      <div class="dnum">${i+1}</div>
+      <div class="dtxt"><b style="${r.me?'color:var(--gold-2)':''}">${r.n}</b><span>${r.me?'محفظتك':'منافس'}</span></div>
+      <div class="dval">${money(r.v)}</div></div>`).join('');
+    const ids = [...state.owned.keys()].slice(0,5);
+    D('dOwnList').innerHTML = ids.length ? ids.map(i=>`<div class="drow" data-detail="${i}" style="cursor:pointer">
+      <div class="dtxt"><b>${titleOf(i)}</b><span>${TYPE[tOf(i)].n} · ${subOf(i)}</span></div>
+      <div class="dval">${money(effectiveRent(i))} ${CUR}</div></div>`).join('')
+      : '<div style="font-size:11px;color:var(--muted);padding:4px 0">ما عندك عقارات بعد. اضغط على أي عمارة في المشهد.</div>';
+  }
+  let deskSig = '';
+  const deskTick = () => {
+    if (innerWidth < 1280) return;
+    const sig = [state.cash, state.owned.size, totalRent(), netWorth(), state.month, state.rivals.length,
+      (state.missions||[]).map(m=>m.done?1:0).join('')].join('|');
+    if (sig === deskSig) return;
+    deskSig = sig; renderDesk();
+  };
+  const _hud = renderHUD;
+  renderHUD = function(){ _hud(); deskTick(); };
+  setInterval(deskTick, 1000);
+  renderDesk(); deskSig = 'init';
+  D('dOpenOwn').addEventListener('click', ()=>{ renderPortfolio(); openPanel('pOwn'); });
+  D('dOpenRank').addEventListener('click', ()=>{ openPanel('pRank'); });
+  D('dOwnList').addEventListener('click', e=>{ const r = e.target.closest('[data-detail]'); if (r) select(+r.dataset.detail); });
+
+  /* ---------- hover tooltip ---------- */
+  const tip = D('dTip');
+  let lastHover = -1, hx = 0, hy = 0, raf = 0;
+  function place(){
+    const r = tip.getBoundingClientRect();
+    let x = hx + 18, y = hy + 16;
+    if (x + r.width > innerWidth - 10) x = hx - r.width - 14;
+    if (y + r.height > innerHeight - 10) y = hy - r.height - 12;
+    tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+  }
+  canvas.addEventListener('pointermove', e=>{
+    if (innerWidth < 1280 || e.pointerType === 'touch') return;
+    hx = e.clientX; hy = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(()=>{
+      raf = 0;
+      const i = pickAt(hx, hy);
+      if (i === lastHover){ if (i >= 0) place(); return; }
+      lastHover = i;
+      if (i < 0){ tip.classList.remove('on'); canvas.style.cursor = 'grab'; return; }
+      const own = state.owned.has(i);
+      tip.innerHTML = `<b>${titleOf(i)}</b><span>${TYPE[tOf(i)].n} · ${subOf(i)}</span>` +
+        `<i>${own ? 'مملوك · دخل ' + money(effectiveRent(i)) + ' ' + CUR : money(priceOf(i)) + ' ' + CUR}</i>`;
+      tip.classList.add('on'); canvas.style.cursor = 'pointer'; place();
+    });
+  });
+  canvas.addEventListener('pointerleave', ()=>{ tip.classList.remove('on'); lastHover = -1; canvas.style.cursor = 'grab'; });
+
+  /* ---------- keyboard ---------- */
+  function dolly(f){
+    const dir = camera.position.clone().sub(controls.target);
+    const d = Math.max(controls.minDistance, Math.min(controls.maxDistance, dir.length()*f));
+    camera.position.copy(controls.target).add(dir.setLength(d));
+  }
+  function panBy(dx, dz){ controls.target.x += dx; controls.target.z += dz; camera.position.x += dx; camera.position.z += dz; }
+  addEventListener('keydown', e=>{
+    if (e.target && e.target.matches && e.target.matches('input,textarea')) return;
+    const k = e.key;
+    if (k === 'Escape'){ document.querySelectorAll('.panel.up').forEach(p=>p.classList.remove('up')); D('sheet').classList.remove('up'); return; }
+    if (k === '1'){ renderWorld(); openPanel('pWorld'); return; }
+    if (k === '2'){ const co = WORLD.find(x=>x.n === CITY.country) || WORLD[0]; renderCountryScreen(co); openPanel('pCountry'); return; }
+    if (k === '3'){ const co = WORLD.find(x=>x.n === CITY.country) || WORLD[0];
+      const ci = co.c.find(x=>x.n === CITY.city) || co.c[0]; renderDistrictScreen(co, ci); openPanel('pDistrict'); return; }
+    if (k === '4'){ renderPortfolio(); openPanel('pOwn'); return; }
+    if (k === '5'){ openPanel('pRank'); return; }
+    if (k === '+' || k === '='){ dolly(0.82); return; }
+    if (k === '-' || k === '_'){ dolly(1.22); return; }
+    if (k === 'ArrowLeft'){ panBy(-45, 0); return; }
+    if (k === 'ArrowRight'){ panBy(45, 0); return; }
+    if (k === 'ArrowUp'){ panBy(0, -45); return; }
+    if (k === 'ArrowDown'){ panBy(0, 45); return; }
+  });
+  const sh = D('sheet');
+  const shHead = document.createElement('div');
+  shHead.className = 'dsheethead';
+  shHead.innerHTML = '<b>تفاصيل العقار</b><button class="dmore" id="dSheetClose">إغلاق</button>';
+  sh.prepend(shHead);
+  D('dSheetClose').addEventListener('click', ()=> sh.classList.remove('up'));
+  const hintEl = D('hint');
+  if (hintEl) hintEl.textContent = 'عجلة الفأرة للتقريب · اسحب للتدوير · الزر الأيمن للتحريك · مرّر على عمارة لتفاصيلها · الأرقام 1-5 للتنقل';
+}
+
 applyTheme(startTheme);
 applyMode(Q.get('mode') || (startTheme==='light' ? 'day' : 'night'));
 renderHUD();
