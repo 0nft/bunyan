@@ -1492,7 +1492,8 @@ if (innerWidth >= 1280){
 
   /* ---------- chart + dashboard ---------- */
   function drawChart(){
-    const data = hist.length > 1 ? hist.slice(-12) : [totalRent(), totalRent()];
+    const live = hist.length > 1;
+    const data = live ? hist.slice(-12) : [totalRent(), totalRent()];
     const max = Math.max(1, ...data) * 1.4, W = 340, H = 104, n = data.length;
     const pts = data.map((v,i)=> [ (i/(n-1))*W, H - 10 - (v/max)*(H-30) ]);
     const line = pts.map((p,i)=> (i?'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
@@ -1500,7 +1501,8 @@ if (innerWidth >= 1280){
         <stop offset="0" stop-color="#e7c069" stop-opacity=".22"/><stop offset="1" stop-color="#e7c069" stop-opacity="0"/></linearGradient></defs>
       <line x1="0" y1="${H-10}" x2="${W}" y2="${H-10}" stroke="rgba(255,255,255,.08)"/>
       <line x1="0" y1="${(H-10)/2}" x2="${W}" y2="${(H-10)/2}" stroke="rgba(255,255,255,.05)"/>
-      <path d="${line} L ${W} ${H} L 0 ${H} Z" fill="url(#dg)"/>
+      ${live ? `<path d="${line} L ${W} ${H} L 0 ${H} Z" fill="url(#dg)"/>` : ''}
+      ${live ? '' : `<text x="${W/2}" y="${H/2 + 22}" text-anchor="middle" fill="rgba(255,255,255,.35)" font-size="11">يُسجَّل الدخل مع كل شهر يمر</text>`}
       <path d="${line}" fill="none" stroke="#e7c069" stroke-width="2" stroke-linejoin="round"/>
       ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.1" fill="#e7c069"/>`).join('')}`;
     D('dChartVal').textContent = money(totalRent()) + ' ' + CUR + ' شهرياً';
