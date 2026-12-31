@@ -227,6 +227,18 @@ html[data-theme="light"]{
 .loading div{text-align:center}
 .loading b{display:block;font-size:20px;letter-spacing:.3em;color:var(--gold-2);margin-bottom:8px}
 .loading span{font-size:11.5px;color:var(--muted)}
+/* continent tabs + hint pill + street labels */
+.ctabs{display:flex;gap:7px;overflow-x:auto;padding:1px 0 10px;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.ctab{flex:0 0 auto;display:flex;align-items:center;gap:5px;font:inherit;font-size:11.5px;font-weight:600;
+  color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 9px;cursor:pointer}
+.ctab i{font-style:normal;font-size:10.5px;color:var(--dim)}
+.ctab.on{color:#0d1117;background:linear-gradient(180deg,var(--gold-2),var(--gold));border-color:transparent}
+.ctab.on i{color:rgba(13,17,23,.62)}
+.mdot.dim{fill:var(--line-strong);opacity:.4}
+.hint{top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:calc(94px + var(--safe));max-width:86vw;
+  font-size:11.5px;line-height:1.5;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:7px 13px;backdrop-filter:var(--glass);box-shadow:0 10px 26px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -741,6 +753,50 @@ CITY.roads.forEach(r => {
   m.frustumCulled = false;
   roadGroup.add(m);
 });
+/* ---------- street names painted flat on the tarmac ---------- */
+const streetLabels = [];
+(function streetNameLabels(){
+  const seen = new Set(), picks = [];
+  const cap = CITY.osm ? 26 : 14;
+  const roads = CITY.roads.filter(r => r && r.n && r.p && r.p.length >= 2).slice();
+  roads.sort((a,b)=> (MAJOR.includes(b.k)?1:0) - (MAJOR.includes(a.k)?1:0));
+  for (const r of roads){
+    if (picks.length >= cap) break;
+    const nm = String(r.n).trim();
+    if (!nm || nm.length > 24 || seen.has(nm)) continue;
+    const k = Math.floor(r.p.length/2);
+    const a0 = r.p[k-1] || r.p[0], a1 = r.p[k] || r.p[r.p.length-1];
+    let dx = a1[0]-a0[0], dz = a1[1]-a0[1];
+    if (Math.hypot(dx,dz) < 0.5) continue;
+    if (dx < 0 || (Math.abs(dx) < 0.001 && dz > 0)){ dx = -dx; dz = -dz; }
+    const mx = (a0[0]+a1[0])/2, mz = (a0[1]+a1[1])/2;
+    if (picks.some(q => Math.hypot(q.x-mx, q.z-mz) < 96)) continue;
+    seen.add(nm); picks.push({x:mx, z:mz, n:nm, a:Math.atan2(-dz, dx)});
+  }
+  const FONT = '600 40px "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif';
+  const ink = '#e9e3d1';
+  picks.forEach(p=>{
+    const m0 = document.createElement('canvas').getContext('2d');
+    m0.font = FONT;
+    const tw = Math.ceil(m0.measureText(p.n).width);
+    const c = document.createElement('canvas');
+    c.width = Math.max(96, tw + 40); c.height = 76;
+    const g = c.getContext('2d');
+    g.font = FONT; g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(p.n, c.width/2, 40);
+    const tex = new THREE.CanvasTexture(c);
+    tex.anisotropy = 4; tex.minFilter = THREE.LinearFilter;
+    const h = 8.4, w = h * (c.width / c.height);
+    const mat = new THREE.MeshBasicMaterial({map:tex, transparent:true, opacity:0, depthWrite:false, fog:true});
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    plane.rotation.x = -Math.PI/2;
+    const grp = new THREE.Group();
+    grp.position.set(p.x, 0.42, p.z);
+    grp.rotation.y = p.a;
+    grp.add(plane); grp.visible = false;
+    scene.add(grp); streetLabels.push(grp);
+  });
+})();
 const parkGroup = new THREE.Group(); scene.add(parkGroup);
 const parkMat = new THREE.MeshBasicMaterial({color:0x33422c, fog:true, side:THREE.DoubleSide});
 CITY.parks.forEach(pk => {
@@ -974,10 +1030,10 @@ function pickAt(clientX, clientY){
   return hit;
 }
 const CITY_BB = (()=>{ let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; B.forEach(b=>{ if(b.cx<x0)x0=b.cx; if(b.cx>x1)x1=b.cx; if(b.cz<z0)z0=b.cz; if(b.cz>z1)z1=b.cz; }); return [x0-60,x1+60,z0-60,z1+60]; })();
-const focusT = new THREE.Vector3(); let focusOn = false;
+const focusT = new THREE.Vector3(); let focusOn = false; let camDistGoal = 0;
 function select(i){
   sel = i; bldUniforms.uSel.value = i;
-  if (i >= 0){ focusT.set(B[i].cx, 10, B[i].cz); focusOn = true; }
+  if (i >= 0){ focusT.set(B[i].cx, 10, B[i].cz); focusOn = true; camDistGoal = Math.min(camera.position.distanceTo(controls.target), 300); }
   if (i < 0){ $('sheet').classList.remove('up'); return; }
   renderCard(i);
   $('sheet').classList.add('up');
@@ -1242,6 +1298,12 @@ function frame(){
     }
   }
   if (focusOn){ controls.target.lerp(focusT, 0.07); if (controls.target.distanceTo(focusT) < 2.5) focusOn = false; }
+  if (camDistGoal){
+    const dir = camera.position.clone().sub(controls.target);
+    const d = dir.length(), nd = d + (camDistGoal - d) * 0.07;
+    camera.position.copy(controls.target).add(dir.setLength(nd));
+    if (Math.abs(nd - camDistGoal) < 3) camDistGoal = 0;
+  }
   controls.target.x = Math.min(CITY_BB[1], Math.max(CITY_BB[0], controls.target.x));
   controls.target.z = Math.min(CITY_BB[3], Math.max(CITY_BB[2], controls.target.z));
   controls.target.y = Math.max(0, Math.min(60, controls.target.y));
@@ -1270,6 +1332,15 @@ function frame(){
       renderHUD();
       if ($('pOwn').classList.contains('up')) renderPortfolio();
     } else if (Math.floor(state.cycleT*2) !== Math.floor((state.cycleT-dt)*2)) renderHUD();
+  }
+  if (streetLabels.length){
+    const cp = camera.position;
+    for (let i = 0; i < streetLabels.length; i++){
+      const g = streetLabels[i];
+      const d = Math.hypot(cp.x - g.position.x, cp.z - g.position.z);
+      const o = Math.min(1, Math.max(0, (1250 - d) / 640)) * 0.72;
+      if (o > 0.04){ g.visible = true; g.children[0].material.opacity = o; } else g.visible = false;
+    }
   }
   renderer.render(scene, camera);
   if (!window.__ready){ window.__ready = true; document.title = 'بُنيان — ' + CITY.district; $('loading').classList.add('gone'); }
@@ -1324,7 +1395,7 @@ function projRings(rings, W, H, pad){
   return {tf, d: rings.map(r=>'M'+r.map(([lon,lat])=>{const p=tf(lon,lat); return p[0].toFixed(1)+' '+p[1].toFixed(1);}).join('L')+'Z').join('')};
 }
 
-function worldMapSVG(){
+function worldMapSVG(reg){
   const W=320, H=160;
   const p = (lon,lat) => [ (lon+180)/360*W, (90-lat)/180*H ];
   const land = LAND.map(r=>'M'+r.map(([lon,lat])=>{const q=p(lon,lat); return q[0].toFixed(1)+' '+q[1].toFixed(1);}).join('L')+'Z').join('');
@@ -1337,7 +1408,8 @@ function worldMapSVG(){
     big.forEach(([lon,lat])=>{ const q=p(lon,lat); sx+=q[0]; sy+=q[1]; n++; });
     const x=(sx/n).toFixed(1), y=(sy/n).toFixed(1);
     const on = SEL_C && SEL_C.id === co.id;
-    return `<circle class="mdot${on?' on':''}" cx="${x}" cy="${y}" r="${(1.5 + Math.min(3, co.c.length*0.35)).toFixed(1)}"/>`
+    const dim = reg && co.reg !== reg ? ' dim' : '';
+    return `<circle class="mdot${on?' on':''}${dim}" cx="${x}" cy="${y}" r="${(1.5 + Math.min(3, co.c.length*0.35)).toFixed(1)}"/>`
       + `<circle class="mhit" data-co="${co.id}" cx="${x}" cy="${y}" r="7"/>`;
   }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet"><path class="mland" d="${land}"/>${dots}</svg>`;
@@ -1349,24 +1421,26 @@ function countryStats(co){
   return {cities, districts:n};
 }
 
-function renderWorld(){
+let WORLD_REG = 'أفريقيا';
+function renderWorld(reg){
+  if (reg) WORLD_REG = reg;
   const body = $id('worldBody');
   const groups = {};
   WORLD.forEach(co=>{ (groups[co.reg] = groups[co.reg] || []).push(co); });
   const order = ['أفريقيا','الشرق الأوسط','أوروبا','آسيا','الأمريكتان'];
-  let html = `<div class="mapcard">${worldMapSVG()}<div class="note" style="text-align:center;margin-top:6px">المس أي دولة على الخريطة</div></div>`;
-  order.forEach(reg=>{
-    if (!groups[reg]) return;
-    html += `<div class="sect">${reg}</div>`;
-    groups[reg].forEach(co=>{
-      const st = countryStats(co);
-      html += `<div class="ctry" data-co="${co.id}">
-        <div class="fl">${co.id}</div>
-        <div><b>${co.n}</b><span>${cityWord(st.cities)} · ${hoodWord(st.districts)} · ${co.cur}</span></div>
-        <div class="ar">›</div></div>`;
-    });
-  });
-  body.innerHTML = html;
+  const SHORT = {'الأمريكتان':'أمريكا'};
+  const tabs = order.filter(r=>groups[r]).map(r=>`<button class="ctab${r===WORLD_REG?' on':''}" data-reg="${r}">${SHORT[r]||r}<i>${groups[r].length}</i></button>`).join('');
+  const list = (groups[WORLD_REG]||[]).map(co=>{
+    const st = countryStats(co);
+    return `<div class="ctry" data-co="${co.id}">
+      <div class="fl">${co.id}</div>
+      <div><b>${co.n}</b><span>${cityWord(st.cities)} · ${hoodWord(st.districts)} · ${co.cur}</span></div>
+      <div class="ar">›</div></div>`;
+  }).join('');
+  body.innerHTML = `<div class="mapcard">${worldMapSVG(WORLD_REG)}</div>
+    <div class="ctabs">${tabs}</div>
+    <div class="ctlist">${list}</div>
+    <div class="note" style="text-align:center;margin:10px 0 0">المس أي دولة على الخريطة أو اختر قارة من الأعلى</div>`;
 }
 
 function renderCountryScreen(co){
@@ -1429,6 +1503,8 @@ function renderDistrictScreen(co, ci){
 }
 
 document.addEventListener('click', (e)=>{
+  const rg = e.target.closest('[data-reg]');
+  if (rg){ renderWorld(rg.dataset.reg); return; }
   const co = e.target.closest('[data-co]');
   if (co){
     const found = WORLD.find(x=>x.id === co.dataset.co);
