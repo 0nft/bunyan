@@ -1497,7 +1497,9 @@ if (innerWidth >= 1280){
     const pts = data.map((v,i)=> [ (i/(n-1))*W, H - 10 - (v/max)*(H-30) ]);
     const line = pts.map((p,i)=> (i?'L':'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
     D('dChart').innerHTML = `<defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#e7c069" stop-opacity=".34"/><stop offset="1" stop-color="#e7c069" stop-opacity="0"/></linearGradient></defs>
+        <stop offset="0" stop-color="#e7c069" stop-opacity=".22"/><stop offset="1" stop-color="#e7c069" stop-opacity="0"/></linearGradient></defs>
+      <line x1="0" y1="${H-10}" x2="${W}" y2="${H-10}" stroke="rgba(255,255,255,.08)"/>
+      <line x1="0" y1="${(H-10)/2}" x2="${W}" y2="${(H-10)/2}" stroke="rgba(255,255,255,.05)"/>
       <path d="${line} L ${W} ${H} L 0 ${H} Z" fill="url(#dg)"/>
       <path d="${line}" fill="none" stroke="#e7c069" stroke-width="2" stroke-linejoin="round"/>
       ${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.1" fill="#e7c069"/>`).join('')}`;
