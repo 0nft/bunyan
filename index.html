@@ -1549,10 +1549,14 @@ if (innerWidth >= 1280){
   setInterval(deskTick, 1000);
   renderDesk(); deskSig = 'init';
   function openOwn(tab){
-    const t = document.querySelector('.tab[data-tab="' + (tab || 'own') + '"]');
-    if (t) t.click();
-    else { ownTab = tab || 'own'; renderPortfolio(); }
-    D('pOwn').classList.add('up');
+    const want = tab || 'own';
+    try {
+      const t = document.querySelector('.tab[data-tab="' + want + '"]');
+      if (t) t.click();
+      else { ownTab = want; renderPortfolio(); }
+    } catch (err) { /* the portfolio tab handles its own state */ }
+    const p = document.getElementById('pOwn');
+    if (p) p.classList.add('up');
   }
   D('dOpenOwn').addEventListener('click', ()=> openOwn('own'));
   D('dOpenRank').addEventListener('click', ()=> openOwn('rank'));
@@ -1596,6 +1600,7 @@ if (innerWidth >= 1280){
   addEventListener('keydown', e=>{
     if (e.target && e.target.matches && e.target.matches('input,textarea')) return;
     const k = e.key;
+    try {
     if (k === 'Escape'){ document.querySelectorAll('.panel.up').forEach(p=>p.classList.remove('up')); D('sheet').classList.remove('up'); return; }
     if (k === '1'){ renderWorld(); openPanel('pWorld'); return; }
     if (k === '2'){ const co = WORLD.find(x=>x.n === CITY.country) || WORLD[0]; renderCountryScreen(co); openPanel('pCountry'); return; }
@@ -1610,6 +1615,7 @@ if (innerWidth >= 1280){
     if (k === 'ArrowRight'){ panBy(45, 0); return; }
     if (k === 'ArrowUp'){ panBy(0, -45); return; }
     if (k === 'ArrowDown'){ panBy(0, 45); return; }
+    } catch (err) { /* shortcuts never break the scene */ }
   });
   const sh = D('sheet');
   const shHead = document.createElement('div');
